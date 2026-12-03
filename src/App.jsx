@@ -1,30 +1,27 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
-import Profile from '../pages/profile.jsx'
-import Navbar from './components/navbar.jsx'
-import Hero from './sections/hero.jsx'
+import Navbar from './components/Navbar/navbar.jsx'
+import Hero from '../pages/hero.jsx'
+import About from '../pages/about.jsx'
+import { Navigate, Route, Routes } from 'react-router-dom'
 
 function App() {
-
-
   const navbarLinks = [
-    {label :"About",href :"#about"},
-    {label :"Projects",href :"#projects"},
-    {label :"Contact",href :"#contact"}
-
+    { label: 'Home', href: '#home' },
+    { label: 'About', href: '/about' },
+    { label: 'Projects', href: '#projects' }
   ]
-  
-  return (
-    <>
-      
-      <Navbar links={navbarLinks}/>
-      <Hero/>
-     
-    </>
 
+  return (
+    <div>
+      <Navbar links={navbarLinks} />
+      <main>
+        <Routes>
+          <Route path="/" element={<Hero />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/projects" element={<Projects/>} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </main>
+    </div>
   )
 }
 

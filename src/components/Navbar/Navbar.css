@@ -1,0 +1,146 @@
+.portfolio-navbar {
+  --navbar-gutter: clamp(20px, 4vw, 72px);
+
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  width: min(100%, 1440px);
+  min-height: 84px;
+  padding: 20px var(--navbar-gutter);
+  margin-inline: auto;
+  color: #f5f4ef;
+}
+
+.portfolio-navbar,
+.portfolio-navbar * {
+  box-sizing: border-box;
+}
+
+.portfolio-navbar a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.portfolio-navbar a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.portfolio-navbar__brand {
+  justify-self: start;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.065em;
+}
+
+.portfolio-navbar__links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(20px, 3vw, 40px);
+}
+
+.portfolio-navbar__links a {
+  
+  padding-block: 8px;
+  font-size: 1em;
+  transition: color 160ms ease;
+}
+
+.portfolio-navbar__links a:hover {
+  color: #c3c3be;
+  text-decoration: underline;
+}
+
+.portfolio-navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.portfolio-navbar__button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  border: 1px solid #f5f4ef;
+  border-radius: 2px;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.portfolio-navbar__button--contact {
+  background: #f5f4ef;
+  color: #090909 !important;
+}
+
+.portfolio-navbar__button--contact:hover {
+  border-color: #d7d7d2;
+  background: #d7d7d2;
+}
+
+.portfolio-navbar__button--download {
+  background: transparent;
+  color: #f5f4ef;
+}
+
+.portfolio-navbar__button--download:disabled {
+  border-color: #555;
+  color: #9a9a94;
+  cursor: not-allowed;
+}
+
+@media (max-width: 760px) {
+  .portfolio-navbar {
+    grid-template-columns: auto 1fr;
+    min-height: 0;
+    gap: 16px;
+    padding-block: 16px;
+  }
+
+  .portfolio-navbar__links {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .portfolio-navbar__actions {
+    justify-self: end;
+    gap: 8px;
+  }
+
+  .portfolio-navbar__links {
+    gap: clamp(12px, 4vw, 24px);
+  }
+
+  .portfolio-navbar__links a {
+    font-size: 0.875rem;
+  }
+
+  .portfolio-navbar__button {
+    min-height: 38px;
+    padding-inline: 12px;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .portfolio-navbar {
+    --navbar-gutter: 14px;
+  }
+
+  .portfolio-navbar__actions {
+    gap: 6px;
+  }
+
+  .portfolio-navbar__button {
+    padding-inline: 9px;
+    font-size: 0.6875rem;
+  }
+}

@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Special+Gothic+Condensed+One&display=swap');
+
+.intro-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+  gap: clamp(36px, 7vw, 96px);
+  align-items: center;
+  width: min(100%, 1200px);
+  margin-inline: auto;
+}
+
+.intro {
+  padding: clamp(72px, 9vw, 120px) clamp(20px, 6vw, 88px);
+  background: #000;
+  color: #f5f4ef;
+}
+
+.intro-text h1 {
+  margin: 0 0 clamp(24px, 4vw, 36px);
+  font-family: "Special Gothic Condensed One", sans-serif;
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
+.intro-text p {
+  max-width: 58ch;
+  margin: 0;
+  color: #c3c3be;
+  font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+  line-height: 1.8;
+}
+
+.intro-img {
+  width: min(100%, 460px);
+  justify-self: end;
+}
+
+.intro-img img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 35%;
+  border: 1px solid #343434;
+}
+
+.divider {
+  width: min(1200px, calc(100% - 48px));
+  height: 1px;
+  margin: 0 auto;
+  border: 0;
+  background: #343434;
+}
+
+@media (max-width: 760px) {
+  .intro-container {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .intro-text h1 {
+    font-size: clamp(3.5rem, 16vw, 6rem);
+  }
+
+  .intro-img {
+    justify-self: start;
+    width: min(100%, 420px);
+  }
+}
